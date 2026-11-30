@@ -1,0 +1,6 @@
+import {Link} from "react-router-dom";
+import {imageUrl} from "../lib/api";
+export default function ProductCard({product}: {product:any}){
+ const img=imageUrl(product.images?.[0]);
+ return <Link to={`/product/${product.slug}`} className="group block"><div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-slate-100">{img?<img src={img} alt={product.name} className="w-full h-full object-cover group-hover:scale-105 transition duration-500"/>:<div className="w-full h-full flex items-center justify-center text-slate-300 text-5xl">✳</div>}<span className="absolute top-3 left-3 bg-white/90 rounded-full px-3 py-1 text-[10px] uppercase tracking-wider font-bold">{product.brand||"Featured"}</span></div><div className="pt-3"><div className="text-sm font-semibold truncate">{product.name}</div><div className="flex items-center gap-2 mt-1"><span className="font-bold">₹{Number(product.sellingPrice||0).toLocaleString("en-IN")}</span>{product.mrp>product.sellingPrice&&<span className="text-xs text-slate-400 line-through">₹{Number(product.mrp).toLocaleString("en-IN")}</span>}</div><div className="text-xs text-slate-400 mt-1">{product.sellerId?.storeName||"Marketplace seller"}</div></div></Link>;
+}
